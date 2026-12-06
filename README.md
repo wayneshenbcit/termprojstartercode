@@ -1,4 +1,4 @@
 # Term Assignment
 
-Your Name:
-Your Student Number:
+Your Name: Hsien Wei(Wayne), Shen
+Your Student Number: A00194018

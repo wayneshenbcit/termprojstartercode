@@ -3,3 +3,83 @@
   justify-content: space-between;
   align-items: flex-start;
 }
+
+.authOptionsSpaceAround {
+  display: flex;
+  justify-content:space-around;
+  align-items: flex-start;
+}
+
+/* ------ Variables ------ */
+:root {
+  /* default colors */
+  --primary--color: #a31a1a;
+  --header--color:rgb(75,104,131);
+  --header-color-transparent:rgba(75,104,131, 0.25);
+  --header-main-color:rgb(17, 75, 129);
+  --header-main-color-transparent:rgba(75,104,131, 0.25);
+  --second-color:rgb(255,226,141);
+  --second-color-transparent:rgba(255,226,141, 0.25);
+  --second-main-color:rgb(250, 249, 245);
+  --second-main-color-transparent:rgba(255,226,141, 0.25);
+  /* spacing/layout */
+  --content-gap:10px;
+  --vote-button-gap:5px;
+  --vote-button-color:#555;
+  --vote-button-border:#888;
+}
+
+
+/* Assistance provided by Google Gemini for active upvote/downvote button styling */
+.vote-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 2rem;
+}
+
+/* Assistance provided by Google Gemini for active upvote/downvote button styling */
+.vote-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+/* Assistance provided by Google Gemini for active upvote/downvote button styling */
+.vote-btn {
+  padding: 0.15rem 0.55rem;
+  margin: 0;
+  width: auto;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  background-color: transparent;
+  color: var(--vote-button-color);
+  border: 1px solid var(--vote-button-border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Assistance provided by Google Gemini for active upvote/downvote button styling */
+/* Active (filled) states when user has voted */
+.vote-btn.button-up {
+  background-color: var(--header-main-color);
+  border-color: var(--header-main-color);
+  color: var(--second-main-color);
+  font-weight: bold;
+}
+
+/* Assistance provided by Google Gemini for active upvote/downvote button styling */
+.vote-btn.button-down {
+  background-color: var(--header-main-color);
+  border-color: var(--header-main-color);
+  color: var(--second-main-color);
+  font-weight: bold;
+}
+
+/* Assistance provided by Google Gemini for active upvote/downvote button styling */
+.vote-total {
+  font-weight: bold;
+  min-width: 2rem;
+  text-align: center;
+}

@@ -166,6 +166,10 @@ function addComment(post_id, creator, description) {
   return comment;
 }
 
+function setVote(post_id: number, user_id: number, value: number) {
+  // Check if the user has already voted on this post
+}
+
 export {
   debug,
   getUser,
@@ -178,4 +182,7 @@ export {
   getSubs,
   addComment,
   decoratePost,
+  setVote, 
+  getVotesForPost,
+  votes
 };

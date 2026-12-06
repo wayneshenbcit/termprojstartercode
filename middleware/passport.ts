@@ -11,7 +11,7 @@ const localLogin = new LocalStrategy(
     usernameField: "uname",
     passwordField: "password",
   },
-  async (uname: any, password: any, done: any) => {
+  async (uname: string, password: string, done: Function) => {
     // Check if user exists in databse
     const user = await getUserByEmailIdAndPassword(uname, password);
     // console.log('passport 13: '+ user.uname);
@@ -24,13 +24,13 @@ const localLogin = new LocalStrategy(
 );
 
 // ⭐ TODO: Passport Types
-passport.serializeUser(function (user: any, done: any) {
+passport.serializeUser(function (user: { id: string }, done: any) {
   console.log("serialize: " + user.id);
   done(null, user.id);
 });
 
 // ⭐ TODO: Passport Types
-passport.deserializeUser(function (id: any, done: any) {
+passport.deserializeUser(function (id: string, done: Function) {
   const user = getUserById(id);
   if (user) {
     done(null, user);

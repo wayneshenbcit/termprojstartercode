@@ -1,3 +1,7 @@
+<!--
+  Citation / Attribution:
+  Assistance from Google Gemini was used to help implement the subgroups UI and EJS logic.
+-->
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -11,15 +15,25 @@
     <link href="/css/style.css" rel="stylesheet" />
     <title>Subs</title>
   </head>
-  <body>
+<body>
     <main>
-      <div class="authOptions">
+      <div class="authOptionsSpaceAround">
         <h1>Sub Groups</h1>
         <a role="button" href="/posts">Home</a>
       </div>
-      <div>
-        <p>Implement this page yourself. It is from subs.ejs</p>
-      </div>
+
+      <% if (subs.length > 0) { %>
+        <ul>
+          <% subs.forEach(sub => { %>
+            <li>
+              <a href="/subs/show/<%= sub %>"><%= sub %></a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p>No sub groups were found.</p>
+      <% } %>
     </main>
   </body>
+  
 </html>

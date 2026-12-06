@@ -1,3 +1,7 @@
+<!--
+  Citation / Attribution:
+  Assistance from Google Gemini was used to help implement the subgroups UI and EJS logic.
+-->
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -11,15 +15,32 @@
     <link href="/css/style.css" rel="stylesheet" />
     <title>Sub posts</title>
   </head>
-  <body>
+<body>
     <main>
-      <div class="authOptions">
-        <h1>Sub Posts</h1>
-        <a role="button" href="/posts">Home</a>
+      <div class="authOptionsSpaceAround">
+        <h1>Sub Posts: <%= subname %></h1>
+        <div>
+          <a role="button" href="/subs/list">All Subs</a>
+          <a role="button" href="/posts">Home</a>
+        </div>
       </div>
-      <div>
-        <p>Implement this page yourself. It is from sub.ejs</p>
-      </div>
+
+      <% if (posts.length > 0) { %>
+        <% posts.forEach(post => { %>
+          <article>
+            <h3>
+              <a href="/posts/show/<%= post.id %>"><%= post.title %></a>
+            </h3>
+            <p><%= post.description %></p>
+            <small>
+              This post was posted by <strong><%= post.creator.uname %></strong>
+              • <%= new Date(post.timestamp).toLocaleString() %>
+            </small>
+          </article>
+        <% }) %>
+      <% } else { %>
+        <p>No posts were found in this subgroup.</p>
+      <% } %>
     </main>
   </body>
 </html>

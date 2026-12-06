@@ -1,3 +1,7 @@
+<!--
+  Citation / Attribution:
+  Assistance from Google Gemini was used to help implement the individual post UI and EJS logic.
+-->
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -11,15 +15,109 @@
     <link href="/css/style.css" rel="stylesheet" />
     <title>Post</title>
   </head>
-  <body>
+<body>
     <main>
-      <div class="authOptions">
+      <div class="authOptionsSpaceAround">
         <h1>View Post</h1>
         <a role="button" href="/posts">Home</a>
       </div>
-      <div>
-        <p>Implement this page yourself. It is from individualPost.ejs</p>
-      </div>
+
+      <article>
+        <header>
+          <h2><%= post.title %></h2>
+          <small>
+            This post was posted by <%= post.creator ? post.creator.uname : "Unknown" %>
+            in <a href="/subs/show/<%= post.subgroup %>"><%= post.subgroup %></a>
+            - <%= new Date(post.timestamp).toLocaleString() %>
+          </small>
+        </header>
+
+        <% if (post.link) { %>
+          <p>
+            Link:
+            <a href="<%= post.link %>" target="_blank" rel="noopener noreferrer"><%= post.link %></a>
+          </p>
+        <% } %>
+
+        <p><%= post.description %></p>
+
+        <% if ((user) && (post.creator) && (user.id === post.creator.id)) { %>
+          <footer>
+            <a role="button" href="/posts/edit/<%= post.id %>">Edit</a>
+            <a role="button" class="secondary" href="/posts/deleteconfirm/<%= post.id %>">Delete</a>
+          </footer>
+        <% } %>
+      </article>
+      
+      <section>
+
+        <span class="vote-controls">
+
+         <%
+            let VotesCount = post.votes || [];
+            let evaluateVotes = VotesCount.reduce((sum, v) => sum + v.value, 0);
+            let currentUserVote = user
+              ? calculateNetVotes(VotesCount, user.id)
+              : 0;
+            function calculateNetVotes(votes, userId) {
+              return (votes.find(v => v.user_id === userId)?.value || 0);
+            }  
+          %>
+
+          <% if (user) { %>
+            <form class="vote-form" action="/posts/vote/<%= post.id %>" method="POST">
+              <button
+                type="submit"
+                name="setvoteto"
+                value="<%= currentUserVote === 1 ? 0 : 1 %>"
+                class="vote-btn <%= currentUserVote === 1 ? 'button-up' : '' %>"
+              >
+                +
+              </button>
+              <span class="vote-total"><%= evaluateVotes %></span>
+
+              <button
+                type="submit"
+                name="setvoteto"
+                value="<%= currentUserVote === -1 ? 0 : -1 %>"
+                class="vote-btn <%= currentUserVote === -1 ? 'button-down' : '' %>"
+              >
+                -
+              </button>
+            </form>
+          <% } else { %>
+            <span class="vote-total">Votes: <%= currentUserVote %></span>
+          <% } %>
+        </span>
+
+      </section>
+
+      <section>
+        <h3>Comments (<%= post.comments ? post.comments.length : 0 %>)</h3>
+
+        <% if (user) { %>
+          <form action="/posts/comment-create/<%= post.id %>" method="POST">
+            <label for="description">Add a Comment</label>
+            <textarea id="description" name="description" rows="3" required></textarea>
+            <button type="submit">Post Comment</button>
+          </form>
+        <% } %>
+
+        <% if (post.comments.length > 0) { %>
+          <% post.comments.forEach(comment => { %>
+            <article>
+              <p><%= comment.description %></p>
+              <small>
+                By <strong><%= comment.creator ? comment.creator.uname : "Unknown" %></strong>
+                - <%= new Date(comment.timestamp).toLocaleString() %>
+              </small>
+            </article>
+          <% }) %>
+        <% } else { %>
+          <p>No comments were found.</p>
+        <% } %>
+      </section>
     </main>
   </body>
+  
 </html>

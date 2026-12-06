@@ -11,13 +11,28 @@
     <link href="/css/style.css" rel="stylesheet" />
     <title>CreatePost</title>
   </head>
-  <body>
+<body>
     <main>
       <div class="authOptions">
         <h1>Create Post</h1>
         <a role="button" href="/posts">Home</a>
       </div>
-      <p>Implement this yourself. It comes from createPost.ejs</p>
+
+      <form action="/posts/create" method="POST">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" required />
+
+        <label for="link">Link (Optional)</label>
+        <input type="text" id="link" name="link" />
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" required></textarea>
+
+        <label for="subgroup">Subgroup</label>
+        <input type="text" id="subgroup" name="subgroup" required />
+
+        <button type="submit">Submit Post</button>
+      </form>
     </main>
   </body>
 </html>
